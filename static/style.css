@@ -1,0 +1,35 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: monospace; background: #111; color: #eee; padding: 16px; }
+h1 { margin-bottom: 16px; font-size: 1.2rem; }
+h2 { font-size: 1rem; margin-bottom: 8px; }
+
+#app { display: flex; gap: 24px; align-items: flex-start; }
+
+#left-panel { display: flex; flex-direction: column; gap: 10px; }
+#nca-canvas {
+  display: block;
+  image-rendering: pixelated;
+  border: 2px solid #444;
+  cursor: crosshair;
+}
+#canvas-controls { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
+#canvas-controls button { padding: 4px 10px; background: #333; color: #eee; border: 1px solid #555; cursor: pointer; }
+#canvas-controls button:hover { background: #555; }
+
+#right-panel { display: flex; flex-direction: column; gap: 24px; min-width: 370px; }
+section { background: #1a1a1a; border: 1px solid #333; padding: 14px; border-radius: 4px; }
+
+form { display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; }
+form label { display: flex; flex-direction: column; gap: 2px; }
+form input[type="file"],
+form select,
+form input[type="number"] { background: #222; color: #eee; border: 1px solid #444; padding: 3px 6px; }
+form button { padding: 6px 14px; background: #2a6; color: #fff; border: none; cursor: pointer; font-family: monospace; }
+form button:hover { background: #3b7; }
+
+#train-status { font-size: 0.8rem; color: #aaa; margin-top: 8px; }
+
+#model-section { display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; }
+#model-section select { background: #222; color: #eee; border: 1px solid #444; padding: 3px 6px; }
+#model-section button { padding: 4px 10px; background: #333; color: #eee; border: 1px solid #555; cursor: pointer; }
+#model-section button:hover { background: #555; }

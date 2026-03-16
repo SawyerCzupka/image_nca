@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Growing Neural Cellular Automata</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <h1>Growing Neural Cellular Automata</h1>
+  <div id="app">
+    <div id="left-panel">
+      <canvas id="nca-canvas" width="576" height="576"></canvas>
+      <div id="canvas-controls">
+        <label>Brush size: <input type="range" id="brush-size" min="1" max="20" value="5" /></label>
+        <button id="btn-reset">Reset to seed</button>
+        <button id="btn-pause">Pause</button>
+        <label>Speed: <input type="range" id="speed" min="1" max="30" value="10" /> <span id="fps-label">10 fps</span></label>
+      </div>
+    </div>
+
+    <div id="right-panel">
+      <section id="train-section">
+        <h2>Train</h2>
+        <form id="train-form">
+          <label>Image: <input type="file" id="train-image" accept="image/*" /></label>
+          <label>Experiment:
+            <select id="experiment">
+              <option value="1">1 — Growth</option>
+              <option value="2">2 — Persistence</option>
+              <option value="3">3 — Regeneration</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="rotate" /> Rotation invariance</label>
+          <label>Steps: <input type="number" id="train-steps" value="8001" min="1" /></label>
+          <button type="submit">Start Training</button>
+        </form>
+        <div id="train-status">Not training.</div>
+        <canvas id="loss-chart" width="350" height="200"></canvas>
+      </section>
+
+      <section id="model-section">
+        <h2>Load Checkpoint</h2>
+        <select id="checkpoint-select"><option value="">-- select --</option></select>
+        <button id="btn-load">Load</button>
+        <button id="btn-refresh-ckpts">Refresh</button>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
